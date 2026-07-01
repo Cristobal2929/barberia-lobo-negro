@@ -1,0 +1,717 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <!-- Metadatos esenciales -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barbería Lobo Negro – Estilo con actitud</title>
+
+    <!-- Google Fonts: Oswald (display) y Roboto (texto) -->
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Estilos internos -->
+    <style>
+        /* -------------------------------------------------
+           Paleta de colores
+           ------------------------------------------------- */
+        :root {
+            --color-fondo-oscuro: #111111;      /* negro profundo */
+            --color-fondo-antracita: #222222;   /* gris antracita */
+            --color-acento-rojo: #c0392b;       /* rojo cobre */
+            --color-texto-claro: #f5f5f5;       /* casi blanco */
+            --color-texto-oscuro: #212121;     /* gris muy oscuro */
+        }
+
+        /* -------------------------------------------------
+           Reset y tipografía base
+           ------------------------------------------------- */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--color-fondo-oscuro);
+            color: var(--color-texto-claro);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Oswald', sans-serif;
+            font-weight: 700;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* -------------------------------------------------
+           Navbar fija con fondo semitransparente
+           ------------------------------------------------- */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 2rem;
+            background: rgba(0, 0, 0, 0.45);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+        }
+
+        .navbar .logo {
+            font-size: 1.8rem;
+            color: var(--color-acento-rojo);
+        }
+
+        .navbar .menu {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .navbar .menu a {
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--color-texto-claro);
+            transition: color 0.3s;
+        }
+
+        .navbar .menu a:hover {
+            color: var(--color-acento-rojo);
+        }
+
+        /* Hamburger (mobile) */
+        .navbar .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .navbar .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--color-texto-claro);
+            transition: transform 0.3s;
+        }
+
+        /* -------------------------------------------------
+           HERO – 80% de la altura de la pantalla
+           ------------------------------------------------- */
+        .hero {
+            height: 100vh;
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(135deg, #000000 0%, #2c3e50 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: url('https://images.unsplash.com/photo-1526403225-5e5c5c5c5c5c?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+            opacity: 0.15;
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 0 1rem;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            color: var(--color-texto-claro);
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+            margin-bottom: 0.5rem;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: var(--color-texto-claro);
+        }
+
+        .hero .cta-btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: var(--color-texto-claro);
+            background: var(--color-acento-rojo);
+            border-radius: 5px;
+            transition: background 0.3s, transform 0.3s;
+        }
+
+        .hero .cta-btn:hover {
+            background: #e74c3c;
+            transform: scale(1.05);
+        }
+
+        /* -------------------------------------------------
+           Sección Servicios
+           ------------------------------------------------- */
+        .services {
+            padding: 4rem 2rem;
+            background: var(--color-fondo-antracita);
+        }
+
+        .services h2 {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 3rem;
+            color: var(--color-acento-rojo);
+        }
+
+        .services .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: var(--color-fondo-oscuro);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.4);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 20px rgba(0,0,0,0.6);
+        }
+
+        .service-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .service-card .info {
+            padding: 1.5rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            color: var(--color-acento-rojo);
+        }
+
+        .service-card p {
+            font-size: 1rem;
+            color: var(--color-texto-claro);
+        }
+
+        /* -------------------------------------------------
+           Galería (sin fotos reales – gradiente + SVG)
+           ------------------------------------------------- */
+        .gallery {
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, #1a1a1a, #2c3e50);
+            color: var(--color-texto-claro);
+        }
+
+        .gallery h2 {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            color: var(--color-acento-rojo);
+        }
+
+        .gallery .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .gallery .placeholder {
+            position: relative;
+            padding-top: 56.25%; /* 16:9 ratio */
+            background: var(--color-fondo-antracita);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .gallery .placeholder::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.1), transparent 70%);
+        }
+
+        .gallery .placeholder svg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            fill: var(--color-acento-rojo);
+            opacity: 0.15;
+        }
+
+        /* -------------------------------------------------
+           Equipo
+           ------------------------------------------------- */
+        .team {
+            padding: 4rem 2rem;
+            background: var(--color-fondo-oscuro);
+        }
+
+        .team h2 {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 3rem;
+            color: var(--color-acento-rojo);
+        }
+
+        .team .members {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+        }
+
+        .member-card {
+            background: var(--color-fondo-antracita);
+            border-radius: 8px;
+            overflow: hidden;
+            text-align: center;
+            padding-bottom: 1rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.4);
+            transition: transform 0.3s;
+        }
+
+        .member-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .member-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .member-card h3 {
+            margin-top: 1rem;
+            font-size: 1.6rem;
+            color: var(--color-acento-rojo);
+        }
+
+        .member-card p {
+            padding: 0 1rem;
+            font-size: 1rem;
+            color: var(--color-texto-claro);
+        }
+
+        /* -------------------------------------------------
+           Contacto
+           ------------------------------------------------- */
+        .contact {
+            padding: 4rem 2rem;
+            background: var(--color-fondo-antracita);
+            color: var(--color-texto-claro);
+        }
+
+        .contact h2 {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            color: var(--color-acento-rojo);
+        }
+
+        .contact .info {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            font-size: 1.2rem;
+        }
+
+        .contact .info div {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .contact .info svg {
+            width: 24px;
+            height: 24px;
+            fill: var(--color-acento-rojo);
+        }
+
+        .contact .whatsapp-btn {
+            display: inline-block;
+            margin: 2rem auto 0;
+            padding: 1rem 2rem;
+            background: #25D366;
+            color: #fff;
+            font-size: 1.2rem;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        .contact .whatsapp-btn:hover {
+            background: #1ebe57;
+        }
+
+        /* -------------------------------------------------
+           Footer
+           ------------------------------------------------- */
+        .footer {
+            background: #0a0a0a;
+            color: var(--color-texto-claro);
+            padding: 2rem;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .footer .logo {
+            font-size: 1.5rem;
+            color: var(--color-acento-rojo);
+            margin-bottom: 0.5rem;
+        }
+
+        .footer .socials {
+            margin: 1rem 0;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .footer .socials a svg {
+            width: 24px;
+            height: 24px;
+            fill: var(--color-texto-claro);
+            transition: fill 0.3s;
+        }
+
+        .footer .socials a:hover svg {
+            fill: var(--color-acento-rojo);
+        }
+
+        /* -------------------------------------------------
+           Botón flotante WhatsApp
+           ------------------------------------------------- */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            z-index: 1000;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        .whatsapp-float svg {
+            width: 35px;
+            height: 35px;
+            fill: #fff;
+        }
+
+        /* -------------------------------------------------
+           Animaciones y efectos
+           ------------------------------------------------- */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* -------------------------------------------------
+           Media Queries – Mobile First
+           ------------------------------------------------- */
+        @media (max-width: 768px) {
+            .navbar .menu {
+                display: none;
+                flex-direction: column;
+                background: rgba(0,0,0,0.9);
+                position: absolute;
+                top: 70px;
+                right: 0;
+                width: 200px;
+                padding: 1rem;
+            }
+
+            .navbar .menu.show {
+                display: flex;
+            }
+
+            .navbar .hamburger {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">Lobo Negro</div>
+        <div class="menu">
+            <a href="#hero">Inicio</a>
+            <a href="#services">Servicios</a>
+            <a href="#gallery">Galería</a>
+            <a href="#team">Equipo</a>
+            <a href="#contact">Contacto</a>
+        </div>
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <h1>Barbería Lobo Negro</h1>
+            <p>Estilo con actitud</p>
+            <a href="#contact" class="cta-btn">Reservar cita</a>
+        </div>
+    </section>
+
+    <!-- SECCIÓN SERVICIOS -->
+    <section class="services" id="services">
+        <h2>Nuestros Servicios</h2>
+        <div class="cards">
+            <!-- Corte clásico -->
+            <div class="service-card fade-in">
+                <img src="https://images.unsplash.com/photo-1556228720-6c5c5c5c5c5c?auto=format&fit=crop&w=400&q=80" alt="Corte clásico">
+                <div class="info">
+                    <h3>Corte clásico</h3>
+                    <p>El corte tradicional con precisión y estilo.</p>
+                </div>
+            </div>
+            <!-- Arreglo de barba -->
+            <div class="service-card fade-in">
+                <img src="https://images.unsplash.com/photo-1560185127-5c5c5c5c5c5c?auto=format&fit=crop&w=400&q=80" alt="Arreglo de barba">
+                <div class="info">
+                    <h3>Arreglo de barba</h3>
+                    <p>Definición y cuidado para una barba impecable.</p>
+                </div>
+            </div>
+            <!-- Afeitado a navaja -->
+            <div class="service-card fade-in">
+                <img src="https://images.unsplash.com/photo-1526403225-5e5c5c5c5c5c?auto=format&fit=crop&w=400&q=80" alt="Afeitado a navaja">
+                <div class="info">
+                    <h3>Afeitado a navaja</h3>
+                    <p>Experiencia tradicional con navaja de alta calidad.</p>
+                </div>
+            </div>
+            <!-- Corte + Barba (combo) -->
+            <div class="service-card fade-in">
+                <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=400&q=80" alt="Combo Corte + Barba">
+                <div class="info">
+                    <h3>Corte + Barba (combo)</h3>
+                    <p>El paquete completo para un look perfecto.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERÍA -->
+    <section class="gallery" id="gallery">
+        <h2>Galería del Local</h2>
+        <div class="grid">
+            <!-- Placeholder 1 -->
+            <div class="placeholder fade-in">
+                <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+                    <polygon points="0,0 100,0 100,100 0,80"/>
+                </svg>
+            </div>
+            <!-- Placeholder 2 -->
+            <div class="placeholder fade-in">
+                <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+                    <polygon points="0,20 100,0 100,100 0,100"/>
+                </svg>
+            </div>
+            <!-- Placeholder 3 -->
+            <div class="placeholder fade-in">
+                <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+                    <polygon points="0,0 100,20 100,100 0,100"/>
+                </svg>
+            </div>
+            <!-- Placeholder 4 -->
+            <div class="placeholder fade-in">
+                <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+                    <polygon points="0,0 100,0 100,80 0,100"/>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- EQUIPO -->
+    <section class="team" id="team">
+        <h2>El Equipo</h2>
+        <div class="members">
+            <!-- Barbero 1 -->
+            <div class="member-card fade-in">
+                <img src="https://images.unsplash.com/photo-1526403225-5e5c5c5c5c5c?auto=format&fit=crop&w=400&q=80" alt="Barbero Juan">
+                <h3>Juan Pérez</h3>
+                <p>10 años de experiencia. Maestro del corte clásico y la barba.</p>
+            </div>
+            <!-- Barbero 2 -->
+            <div class="member-card fade-in">
+                <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=400&q=80" alt="Barbero Luis">
+                <h3>Luis García</h3>
+                <p>Especialista en afeitado a navaja y estilos modernos.</p>
+            </div>
+            <!-- Barbero 3 -->
+            <div class="member-card fade-in">
+                <img src="https://images.unsplash.com/photo-1556228720-6c5c5c5c5c5c?auto=format&fit=crop&w=400&q=80" alt="Barbero Marco">
+                <h3>Marco Sánchez</h3>
+                <p>Apasionado por la combinación Corte + Barba, siempre a la vanguardia.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section class="contact" id="contact">
+        <h2>Contacto</h2>
+        <div class="info">
+            <div>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zM12 11.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                </svg>
+                <span>Algeciras, Calle Real, 45</span>
+            </div>
+            <div>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <path d="M6 2h12a2 2 0 012 2v16a2 2 0 01-2 2H6a2 2 0 01-2-2V4a2 2 0 012-2zm0 2v16h12V4H6zm2 2h8v2H8V6zm0 4h8v2H8v-2zm0 4h8v2H8v-2z"/>
+                </svg>
+                <span>Lunes - Viernes: 9:00 - 20:00</span>
+            </div>
+            <div>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <path d="M21 16.5V19a2 2 0 01-2 2H5a2 2 0 01-2-2v-2.5c0-5.5 4.5-10 10-10s10 4.5 10 10z"/>
+                </svg>
+                <span>WhatsApp: <a href="https://wa.me/34600123456" target="_blank">+34 600 123 456</a></span>
+            </div>
+        </div>
+        <a href="https://wa.me/34600123456" class="whatsapp-btn" target="_blank">Reservar vía WhatsApp</a>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="logo">Lobo Negro</div>
+        <p>Barbería urbana en Algeciras. Estilo, actitud y precisión.</p>
+        <div class="socials">
+            <a href="#" aria-label="Instagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7 2C4.79 2 3 3.79 3 6v12c0 2.21 1.79 4 4 4h10c2.21 0 4-1.79 4-4V6c0-2.21-1.79-4-4-4H7zm10 2c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H7c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2h10zm-5 3c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zm0 2c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm4.5-3.5c0 .83-.67 1.5-1.5 1.5S13 4.33 13 3.5 13.67 2 14.5 2 16 2.67 16 3.5z"/></svg></a>
+            <a href="#" aria-label="Facebook"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 5 3.66 9.13 8.44 9.88v-6.99h-2.54v-2.89h2.54V9.41c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.23.2 2.23.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.44 2.89h-2.34v6.99C18.34 21.13 22 17 22 12z"/></svg></a>
+        </div>
+        <p>&copy; 2024 Barbería Lobo Negro. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- Botón flotante WhatsApp -->
+    <div class="whatsapp-float" id="whatsapp-float">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+            <path d="M380.9 97.1C339-2.5 258.5-2.5 216.6 97.1c-41.9 99.6-41.9 207.9 0 307.5 41.9 99.6 122.4 99.6 164.3 0 41.9-99.6 41.9-207.9 0-307.5zM224 0c-123.7 0-224 100.3-224 224 0 39.5 10.4 77.5 30.1 110.5L0 512l176.5-30.1c32.9 19.7 70.9 30.1 110.5 30.1 123.7 0 224-100.3 224-224S347.7 0 224 0z"/>
+        </svg>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // -------------------------------------------------
+        // Menú hamburguesa (mobile)
+        // -------------------------------------------------
+        const hamburger = document.getElementById('hamburger');
+        const menu = document.querySelector('.navbar .menu');
+
+        hamburger.addEventListener('click', () => {
+            menu.classList.toggle('show');
+        });
+
+        // -------------------------------------------------
+        // IntersectionObserver para animaciones fade-in
+        // -------------------------------------------------
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const fadeInObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            fadeInObserver.observe(el);
+        });
+
+        // -------------------------------------------------
+        // Botón flotante WhatsApp – abre enlace
+        // -------------------------------------------------
+        const whatsappFloat = document.getElementById('whatsapp-float');
+        whatsappFloat.addEventListener('click', () => {
+            window.open('https://wa.me/34600123456', '_blank');
+        });
+
+        // -------------------------------------------------
+        // Contador animado (ejemplo de estadísticas)
+        // -------------------------------------------------
+        // (Opcional – se muestra en caso de querer añadir)
+        // const counters = document.querySelectorAll('.counter');
+        // counters.forEach(counter => {
+        //     const target = +counter.getAttribute('data-target');
+        //     let count = 0;
+        //     const increment = target / 200; // velocidad
+        //     const update = () => {
+        //         count += increment;
+        //         if (count < target) {
+        //             counter.innerText = Math.ceil(count);
+        //             requestAnimationFrame(update);
+        //         } else {
+        //             counter.innerText = target;
+        //         }
+        //     };
+        //     update();
+        // });
+    </script>
+</body>
+</html>
